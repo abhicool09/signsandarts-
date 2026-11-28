@@ -254,7 +254,7 @@ const finalizedStyles = styles.replace(
 );
 fs.writeFileSync(path.join(outputRoot, 'styles.css'), finalizedStyles, 'utf8');
 
-const catalogScript = `var pixelPayMode='online',pixelOrder=null,COD_CHARGE=50,LOW_PRICE_SHIPPING=125;
+const catalogScript = `var pixelPayMode='online',pixelOrder=null,COD_CHARGE=50;
 function formatPixelPrice(value){return Number(value).toLocaleString('en-IN')}
 function getPixelProduct(id){return (window.PIXEL_PRODUCTS||[]).find(function(item){return item.id===id})}
 function initPixelCatalog(){
@@ -293,7 +293,7 @@ function closePixelCheckout(){
 }
 function pixelTotals(){
   var subtotal=pixelOrder.product.price*pixelOrder.qty;
-  var shipping=subtotal<300?LOW_PRICE_SHIPPING:0;
+  var shipping=0;
   var onlineTotal=subtotal+shipping;
   var codTotal=onlineTotal+COD_CHARGE;
   var advance=Math.min(200,codTotal);

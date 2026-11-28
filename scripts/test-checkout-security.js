@@ -51,8 +51,8 @@ async function testCatalogPricing() {
     customerOrder({ id: 'pixel-3921', price: 1 }, true)
   );
   assert.strictEqual(pixelCod.productTotal, 165);
-  assert.strictEqual(pixelCod.shippingCharge, 125);
-  assert.strictEqual(pixelCod.total, 340);
+  assert.strictEqual(pixelCod.shippingCharge, 0);
+  assert.strictEqual(pixelCod.total, 215);
   assert.strictEqual(pixelCod.paymentAmount, 200);
 
   const largeCod = canonicalizeOrderData(
@@ -148,7 +148,7 @@ async function testCatalogPricing() {
     ['open-close-led-combo', 3981],
     ['computer-repair-led-single-indoor', 2189],
     ['opticals-led', 6330],
-    ['love-neon-pink', 400],
+    ['love-neon-pink', 240],
     ['led-strip-rf-controller', 339],
     ['pan-shop-led-sign-18x12', 2475],
     ['hilight-12v-5a-adapter', 371],
@@ -156,6 +156,8 @@ async function testCatalogPricing() {
   for (const [id, price] of storefrontItems) {
     const order = canonicalizeOrderData(customerOrder({ id, price }));
     assert.strictEqual(order.items[0].price, price, `Catalog mismatch for ${id}`);
+    assert.strictEqual(order.shippingCharge, 0, `Shipping must be free for ${id}`);
+    assert.strictEqual(order.total, price);
   }
 }
 

@@ -1,3 +1,5 @@
+throw new Error('Retired migration: shipping is now free for all products.');
+
 const fs = require('fs');
 const path = require('path');
 

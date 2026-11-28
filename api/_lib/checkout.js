@@ -2,7 +2,7 @@ const pixelProducts = require('../../pixel-led/products.json');
 const { loadPublishedProductsByIds } = require('./admin-products');
 
 const COD_CHARGE = 50;
-const LOW_PRICE_SHIPPING = 125;
+
 const DEFAULT_COD_ADVANCE = 200;
 const MAX_ORDER_TOTAL = 500000;
 
@@ -11,7 +11,7 @@ const fixedProducts = new Map([
   ['xerox-store', { name: 'Xerox Store LED Sign Board - White & Red 18x12', price: 2178 }],
   ['dental-led', { name: 'Dental LED Sign Board - Red & White 24x18', price: 5128 }],
   ['opticals-led', { name: 'Opticals LED Sign Board - Red & White 24x18', price: 6330 }],
-  ['love-neon-pink', { name: 'Love Neon LED Sign - Pink', price: 400 }],
+  ['love-neon-pink', { name: 'Love Neon LED Sign - Pink', price: 240 }],
   ['led-strip-rf-controller', { name: 'Mini RF Remote Controller for Single Color LED Strips', price: 339 }],
   ['pan-shop-led-sign-18x12', { name: 'PAN Shop LED Sign Board 18x12 Double Sided', price: 2475 }],
   ['hilight-12v-5a-adapter', { name: 'Hilight 12V 5A 60W LED Power Adapter', price: 371 }],
@@ -194,7 +194,7 @@ function canonicalizeOrderData(orderData, options = {}) {
   });
 
   const productTotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const shippingCharge = productTotal > 0 && productTotal < 300 ? LOW_PRICE_SHIPPING : 0;
+  const shippingCharge = 0;
   const isCOD = orderData.isCOD === true;
   const codCharge = isCOD ? COD_CHARGE : 0;
   const total = productTotal + shippingCharge + codCharge;

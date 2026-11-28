@@ -131,7 +131,7 @@
     "love-neon-led-sign": {
       name: "Love Neon LED Sign",
       badge: "Decor",
-      price: "&#8377;400",
+      price: "&#8377;240",
       image: "/love-neon-led-sign/main.webp",
       url: "/love-neon-led-sign/",
       copy: "Pink acrylic love neon light for room decor, gifts, tables and night lighting."

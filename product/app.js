@@ -3,7 +3,7 @@
   var qty = 1;
   var mode = 'online';
   var COD_CHARGE = 50;
-  var LOW_PRICE_SHIPPING = 125;
+
 
   function el(id) {
     return document.getElementById(id);
@@ -85,7 +85,7 @@
 
   function totals() {
     var subtotal = Number(product.price || 0) * qty;
-    var shipping = subtotal > 0 && subtotal < 300 ? LOW_PRICE_SHIPPING : 0;
+    var shipping = 0;
     var online = subtotal + shipping;
     var cod = online + COD_CHARGE;
     var advance = Math.min(200, cod);

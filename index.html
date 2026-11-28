@@ -1782,9 +1782,9 @@
         <a href="/love-neon-led-sign/" style="display:block;text-align:center;font-size:.72rem;font-weight:700;color:#777;letter-spacing:1px;padding:.4rem;border:1px solid #e8e8e8;border-radius:3px;transition:all .2s;" onmouseover="this.style.borderColor='#111';this.style.color='#111'" onmouseout="this.style.borderColor='#e8e8e8';this.style.color='#777'">View Full Details &rarr;</a>
       </div>
       <div class="pf">
-        <div class="ppr" id="loveprice">&#8377;400</div>
+        <div class="ppr" id="loveprice">&#8377;240</div>
         <div class="pbts">
-          <button class="batc" id="loveatc" onclick="addToCart({id:'love-neon-pink',name:'Love Neon LED Sign — Pink',price:400,qty:1})">&#43; Add to Cart</button>
+          <button class="batc" id="loveatc" onclick="addToCart({id:'love-neon-pink',name:'Love Neon LED Sign — Pink',price:240,qty:1})">&#43; Add to Cart</button>
           <a href="https://wa.me/919392878946?text=Hi%2C%20I%20want%20Love%20Neon%20LED%20Sign%20Pink" class="bwa" target="_blank">&#128242;</a>
         </div>
       </div>
@@ -2560,11 +2560,10 @@
   // ── PAYMENT MODE ─────────────────────────────────────────────────────────
   var payMode = 'online'; // 'online' or 'cod'
   var COD_CHARGE = 50;
-  var LOW_PRICE_SHIPPING = 125;
+
 
   function getShippingCharge() {
-    const total = getTotal();
-    return total > 0 && total < 300 ? LOW_PRICE_SHIPPING : 0;
+    return 0;
   }
 
 

@@ -292,7 +292,7 @@ const staticItems = [
       'love-neon-led-sign/features.webp',
       'love-neon-led-sign/lifestyle1.webp',
     ],
-    price: 400,
+    price: 240,
   }),
   item({
     id: 'sa-medical-pharmacy-led-sign-board-18x18',
