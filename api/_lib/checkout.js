@@ -206,7 +206,8 @@ function canonicalizeOrderData(orderData, options = {}) {
     (advance, item) => advance + Number(item.codAdvance || 0) * item.qty,
     0
   );
-  const requiredAdvance = Math.max(DEFAULT_COD_ADVANCE, specialAdvance);
+  const doorSignsOnly = items.every(item => doorSigns.some(sign => sign.id === item.id));
+  const requiredAdvance = doorSignsOnly ? COD_CHARGE : Math.max(DEFAULT_COD_ADVANCE, specialAdvance);
   const codAdvance = isCOD ? Math.min(requiredAdvance, total) : 0;
   const paymentAmount = isCOD ? codAdvance : total;
 

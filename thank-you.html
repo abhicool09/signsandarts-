@@ -252,7 +252,8 @@
   document.getElementById('prodName').textContent = product;
 
   if (isCOD) {
-    document.getElementById('amtPaid').textContent = '₹200 advance paid · ₹' + (Number(amount) - 200).toLocaleString('en-IN') + ' on delivery';
+    var advance = Number(p.get('advance')) || 200;
+    document.getElementById('amtPaid').textContent = '₹' + advance.toLocaleString('en-IN') + ' advance paid · ₹' + (Number(amount) - advance).toLocaleString('en-IN') + ' on delivery';
     // Update step 3 text for COD
     var steps = document.querySelectorAll('.sbody p');
     if (steps[2]) steps[2].textContent = 'Delivery in 2–7 working days. Pay the remaining amount to the delivery person when your sign board arrives!';
