@@ -11,19 +11,19 @@
   <title>OFFICE Acrylic Door Sign | Signs and Arts</title>
   <meta name="description" content="Mark your office door with a 12 × 3 inch engraved acrylic OFFICE sign. Choose gold or silver with black lettering and a self-adhesive backing.">
   <link rel="canonical" href="https://signsandarts.in/office-door-sign/">
-  <link rel="image_src" href="https://signsandarts.in/office-door-sign/gold-front.jpg">
+  <link rel="image_src" href="https://signsandarts.in/office-door-sign/gold-close-up.webp">
 
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Signs and Arts">
   <meta property="og:title" content="OFFICE Acrylic Door Sign | Signs and Arts">
   <meta property="og:description" content="Mark your office door with a 12 × 3 inch engraved acrylic OFFICE sign. Choose gold or silver with black lettering and a self-adhesive backing.">
   <meta property="og:url" content="https://signsandarts.in/office-door-sign/">
-  <meta property="og:image" content="https://signsandarts.in/office-door-sign/gold-front.jpg">
+  <meta property="og:image" content="https://signsandarts.in/office-door-sign/gold-close-up.webp">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OFFICE Acrylic Door Sign | Signs and Arts">
   <meta name="twitter:description" content="Mark your office door with a 12 × 3 inch engraved acrylic OFFICE sign. Choose gold or silver with black lettering and a self-adhesive backing.">
-  <meta name="twitter:image" content="https://signsandarts.in/office-door-sign/gold-front.jpg">
+  <meta name="twitter:image" content="https://signsandarts.in/office-door-sign/gold-close-up.webp">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNNB88PBN3"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PNNB88PBN3');
     gtag('config', 'AW-18110972532');</script>
@@ -43,12 +43,13 @@
 .choices img {height:42px}
 button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
 .thumbs {padding:2px;justify-content:center}
-.thumb {width:86px;height:56px}
-.gallery-main {aspect-ratio:1.55}
+.thumb {flex:0 1 78px;min-width:0;height:auto;aspect-ratio:1}
+.gallery-main {aspect-ratio:1}
+#photo[src$=".webp"] {padding:0}
 
 #dimensions {color:#555;font-size:.9rem}
 .buy a {background:#13743a}
-@media(max-width:760px){.thumb{width:76px;height:50px}.thumbs{gap:4px}}
+@media(max-width:760px){.thumb{flex-basis:70px}.thumbs{gap:4px}}
 </style>
 </head>
 <body>
@@ -59,7 +60,7 @@ button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
     <section class="product">
       <div>
         <div class="gallery-main">
-          <a id="full" title="Open full-size photo" href="gold-front.jpg" target="_blank" rel="noopener"><img class="active" id="photo" src="gold-front.jpg" alt="Gold acrylic OFFICE sign with black lettering"></a>
+          <a id="full" title="Open full-size photo" href="gold-close-up.webp" target="_blank" rel="noopener"><img class="active" id="photo" src="gold-close-up.webp" alt="Gold acrylic OFFICE sign with black lettering"></a>
 
         </div>
         <div class="thumbs" role="group" aria-label="Product photos"></div>
@@ -103,6 +104,8 @@ button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
     "price": 190,
     "size": "12 × 3 in",
     "images": [
+      "gold-close-up.webp",
+      "gold-glass-door.webp",
       "gold-front.jpg",
       "gold-dimensions.jpg"
     ]
@@ -114,6 +117,8 @@ button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
     "price": 190,
     "size": "12 × 3 in",
     "images": [
+      "silver-close-up.webp",
+      "silver-glass-door.webp",
       "silver-front.jpg",
       "silver-dimensions.jpg"
     ]
@@ -140,10 +145,13 @@ button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
   document.head.append(group);
   const thumbs = document.querySelector('.thumbs');
   const choices = document.querySelectorAll('.choices button');
+  const views = ['Close-up on glass', 'Office entrance', 'Front view', 'Dimensions'];
+  let currentView = 0;
   function showPhoto(index) {
+    currentView = index;
     const photo = document.getElementById('photo');
     photo.src = document.getElementById('full').href = PRODUCT.images[index];
-    photo.alt = PRODUCT.name + (index === 1 ? ' dimensions' : ' photo ' + (index+1));
+    photo.alt = PRODUCT.name + ' — ' + views[index];
     Array.from(thumbs.children).forEach((btn,i) => btn.setAttribute('aria-pressed',i === index));
   }
   function choose(index) {
@@ -159,12 +167,12 @@ button[aria-pressed="true"] {border-color:#111;box-shadow:inset 0 0 0 1px #111}
       button.type = 'button';
       const img = new Image();
       img.src = src;
-      img.alt = ['View sign', 'View dimensions'][i];
+      img.alt = views[i];
       button.append(img);
       button.onclick = () => showPhoto(i);
       return button;
     }));
-    showPhoto(0);
+    showPhoto(currentView);
     const url = new URL(location.href);
     url.searchParams.set('style',PRODUCT.id);
     if (index || location.search) history.replaceState(null,'',url);
