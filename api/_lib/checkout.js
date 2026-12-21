@@ -26,7 +26,8 @@ const fixedProducts = new Map([
   ['computer-repair-led-single-indoor', { name: 'Computer Repair LED Sign Board - Green Red Blue White 18x12 Single Sided Indoor', price: 2189 }],
 ]);
 
-for (const product of pixelProducts) {
+const doorSigns = require('../../push-pull-door-signs/variants.json');
+for (const product of [...pixelProducts, ...doorSigns]) {
   fixedProducts.set(product.id, {
     name: product.name,
     price: Number(product.price),
