@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Signs and Arts LED Sign Boards",
   "scripts": {
+    "merchant": "node scripts/generate-google-merchant-feed.js",
+    "vercel-build": "npm run merchant",
     "test:checkout-security": "node scripts/test-checkout-security.js"
   }
 }

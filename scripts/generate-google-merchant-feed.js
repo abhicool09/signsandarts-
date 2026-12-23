@@ -708,20 +708,58 @@ const pixelItems = pixelProducts.map(product => item({
   size: product.spacing,
 }));
 
+const { renderItem } = require('../api/_lib/merchant');
 const products = [...staticItems, ...specialtyPlusItems, ...pixelItems];
+const covered = new Set(products.map(p => new URL(p.link).pathname.split('/')[1]));
 
-function escapeXml(value) {
-  return String(value == null ? '' : value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+function addPage(slug, html) {
+  const blocks = html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  for (const [, json] of blocks) {
+    if (!/"Product(?:Group)?"/.test(json)) continue;
+    const data = JSON.parse(json);
+    for (const entry of [].concat(data['@graph'] || data)) {
+      if (!['Product', 'ProductGroup'].includes(entry['@type'])) continue;
+      const offer = entry.offers;
+      if (!offer || offer.priceCurrency !== 'INR' || !Number(offer.price) || products.some(p => p.id === 'sa-' + slug))
+        throw new Error('Add explicit Merchant variants for ' + slug);
+      const image = [].concat(entry.image)[0];
+      const url = new URL(image?.url || image, site + '/' + slug + '/');
+      if (url.origin !== site) throw new Error('Use a local product image for ' + slug);
+      const product = item({ id: 'sa-' + slug, slug, title: entry.name, description: entry.description,
+        image: url.pathname.slice(1), price: offer.price, brand: entry.brand?.name,
+        productType: entry.category || 'Signage', googleProductCategory: '' });
+      if (/OutOfStock|SoldOut/i.test(offer.availability)) product.availability = 'out_of_stock';
+      products.push(product);
+      covered.add(slug);
+    }
+  }
 }
 
-function element(name, value, indent = 6) {
-  if (value == null || value === '') return '';
-  return `${' '.repeat(indent)}<${name}>${escapeXml(value)}</${name}>\n`;
+for (const dir of fs.readdirSync(root, { withFileTypes: true })) {
+  const slug = dir.name;
+  const page = path.join(root, slug, 'index.html');
+  if (!dir.isDirectory() || !fs.existsSync(page)) continue;
+  const file = path.join(root, slug, 'variants.json');
+  if (fs.existsSync(file)) {
+    for (const v of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+      const [main, ...extra] = v.images.map(image => slug + '/' + image);
+      const pair = slug === 'push-pull-door-signs';
+      const door = pair || slug === 'office-door-sign';
+      products.push({
+        ...item({ id: 'sa-' + v.id, title: v.name, price: v.price, size: v.size,
+          slug: slug + '/?style=' + encodeURIComponent(v.id), image: main, additionalImages: extra.slice(0, 10),
+          description: v.description || [v.name, v.size, pair ? 'One PUSH and one PULL acrylic sign per pair.' : ''].filter(Boolean).join('. '),
+          productType: door ? 'Acrylic Door Signs' : 'Signage', itemGroupId: 'sa-' + (pair ? v.id.replace(/-(black|white)-(silver|gold)$/, '') : slug),
+          googleProductCategory: 'Business & Industrial > Signage' }),
+        color: v.color || v.label?.split('·').pop().trim()
+      });
+      covered.add(slug);
+    }
+  } else if (!covered.has(slug)) addPage(slug, fs.readFileSync(page, 'utf8'));
+}
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+for (const [, slug] of home.matchAll(/href=["']\/([\w-]+)\/?["'][^>]*>\s*<div class="pnm"/g)) {
+  if (!covered.has(slug)) throw new Error('Missing Merchant listing for ' + slug);
 }
 
 function localPathFromUrl(url) {
@@ -734,6 +772,7 @@ function validate(productsToValidate) {
     for (const field of ['id', 'title', 'description', 'link', 'imageLink', 'availability', 'price', 'brand', 'condition']) {
       if (!product[field]) throw new Error(`Missing ${field} for ${product.id || product.title}`);
     }
+    if (!(parseFloat(product.price) > 0)) throw new Error('Invalid price for ' + product.id);
     if (ids.has(product.id)) throw new Error(`Duplicate product id: ${product.id}`);
     ids.add(product.id);
     if (!fs.existsSync(localPathFromUrl(product.imageLink))) {
@@ -747,29 +786,6 @@ function validate(productsToValidate) {
       throw new Error(`Missing product page for ${product.id}: ${product.link}`);
     }
   }
-}
-
-function renderItem(product) {
-  let xml = '    <item>\n';
-  xml += element('g:id', product.id);
-  xml += element('g:title', product.title);
-  xml += element('g:description', product.description);
-  xml += element('g:link', product.link);
-  xml += element('g:image_link', product.imageLink);
-  for (const image of product.additionalImages || []) {
-    xml += element('g:additional_image_link', image);
-  }
-  xml += element('g:availability', product.availability);
-  xml += element('g:price', product.price);
-  xml += element('g:brand', product.brand);
-  xml += element('g:condition', product.condition);
-  xml += element('g:mpn', product.mpn);
-  xml += element('g:google_product_category', product.googleProductCategory);
-  xml += element('g:product_type', product.productType);
-  xml += element('g:item_group_id', product.itemGroupId);
-  xml += element('g:size', product.size);
-  xml += '    </item>\n';
-  return xml;
 }
 
 validate(products);
@@ -809,6 +825,7 @@ function renderCsv(productsToRender) {
     'product_type',
     'item_group_id',
     'size',
+    'color',
   ];
   const rows = productsToRender.map(product => {
     const additionalImages = product.additionalImages || [];
@@ -830,6 +847,7 @@ function renderCsv(productsToRender) {
       product.productType,
       product.itemGroupId,
       product.size,
+      product.color,
     ].map(escapeCsv).join(',');
   });
   return `${headers.join(',')}\n${rows.join('\n')}\n`;
@@ -837,3 +855,8 @@ function renderCsv(productsToRender) {
 
 fs.writeFileSync(csvOutputPath, renderCsv(products), 'utf8');
 console.log(`Generated ${products.length} products in ${path.relative(root, outputPath)} and ${path.relative(root, csvOutputPath)}`);
+
+// Leave the public XML path free for the rewrite that adds published admin products.
+if (process.env.VERCEL === '1') {
+  fs.renameSync(outputPath, path.join(root, 'api/_lib/catalog.xml'));
+}

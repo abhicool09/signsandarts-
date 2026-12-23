@@ -11,6 +11,23 @@ module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
+  if (req.query?.merchant === 'xml') {
+    const { merchantFeed } = require('./_lib/merchant');
+    const fs = require('fs');
+    const path = require('path');
+    const built = path.join(process.cwd(), 'api/_lib/catalog.xml');
+    const xml = fs.readFileSync(fs.existsSync(built) ? built : path.join(process.cwd(), 'google-merchant-feed.xml'), 'utf8');
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    try {
+      const products = await listProducts(false);
+      return res.status(200).end(merchantFeed(xml, products));
+    } catch (error) {
+      console.error('Merchant catalog unavailable:', error.message);
+      res.setHeader('X-Merchant-Catalog', 'static-only');
+      return res.status(200).end(xml);
+    }
+  }
+
   try {
     const slug = String((req.query && req.query.slug) || '').trim();
     if (slug) {

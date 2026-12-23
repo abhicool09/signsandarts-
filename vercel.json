@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
+    "api/products.js": { "includeFiles": "api/_lib/catalog.xml" },
     "api/create-order.js": { "maxDuration": 20 },
     "api/verify-payment.js": { "maxDuration": 60 },
     "api/order-status.js": { "maxDuration": 20 },
@@ -9,6 +10,7 @@
     "api/test-whatsapp-alert.js": { "maxDuration": 20 }
   },
   "rewrites": [
+    { "source": "/google-merchant-feed.xml", "destination": "/api/products?merchant=xml" },
     { "source": "/admin", "destination": "/admin/index.html" },
     { "source": "/product/:slug", "destination": "/product/index.html?slug=:slug" },
     { "source": "/products/:slug", "destination": "/product/index.html?slug=:slug" },
