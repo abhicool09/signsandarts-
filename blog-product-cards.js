@@ -184,6 +184,14 @@
       url: "/tiffins-ready-led-sign-board/",
       copy: "Red, green and white 18x12 inch LED sign for tiffin centres, cafes and restaurants."
     },
+    "meals-ready-led-sign-board": {
+      name: "Meals Ready LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/meals-ready-led-sign-board/main.webp",
+      url: "/meals-ready-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for canteens, cafes and restaurants."
+    },
     "open-close-led-sign-board": {
       name: "Open Close LED Sign Board Combo",
       badge: "Retail",

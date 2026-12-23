@@ -21,6 +21,7 @@ const fixedProducts = new Map([
   ['hair-salon-led-single-indoor', { name: 'Hair Salon LED Sign Board - Red White 18x12 Single Sided Indoor', price: 2189 }],
   ['open-24-hours-led-single-indoor', { name: 'Open 24 Hours LED Sign Board - Green Red White 18x12 Single Sided Indoor', price: 2189 }],
   ['tiffins-ready-led-single-indoor', { name: 'Tiffins Ready LED Sign Board - Red Green White 18x12 Single Sided Indoor', price: 2189 }],
+  ['meals-ready-led-single-indoor', { name: 'Meals Ready LED Sign Board - Red Green White 18x12 Single Sided Indoor', price: 2189 }],
   ['open-close-led-open-single', { name: 'Open LED Sign Board 18x12 Single Sided Indoor', price: 2189 }],
   ['open-close-led-close-single', { name: 'Close LED Sign Board 18x12 Single Sided Indoor', price: 2189 }],
   ['open-close-led-combo', { name: 'Open Close LED Sign Board Combo 18x12 Single Sided Indoor', price: 3981 }],

@@ -413,6 +413,20 @@ const staticItems = [
     size: '18x12 inch',
   }),
   item({
+    id: 'sa-meals-ready-led-sign-board',
+    title: 'Meals Ready LED Sign Board 18x12 Single Sided Indoor',
+    description: 'Buy Meals Ready LED Sign Board 18x12 inch with red MEALS text, green READY lettering and white LED border. Single sided indoor board for canteens and restaurants.',
+    slug: 'meals-ready-led-sign-board',
+    image: 'meals-ready-led-sign-board/main.webp',
+    additionalImages: [
+      'meals-ready-led-sign-board/led-on-off.webp',
+      'meals-ready-led-sign-board/features.webp',
+      'meals-ready-led-sign-board/lifestyle.webp',
+    ],
+    price: 2189,
+    size: '18x12 inch',
+  }),
+  item({
     id: 'sa-open-close-led-open-single',
     title: 'Open LED Sign Board 18x12 Single Sided Indoor',
     description: 'Buy Open LED Sign Board 18x12 inch for shops and retail stores. Bright green OPEN text with white border LEDs, plug and play, single sided indoor board.',
