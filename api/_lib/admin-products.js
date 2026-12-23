@@ -141,6 +141,10 @@ function normalizeProduct(input, forcedStatus) {
   if (!Number.isFinite(price) || price < 0) throw new Error('Product price is invalid');
   if (status === 'published' && price <= 0) throw new Error('Published products need a price');
 
+  const images = imageList(product.images);
+  if (status === 'published' && !images.some(url => /^(https?:\/\/|\/(?!\/))/.test(url))) {
+    throw new Error('Upload a product photo or add a public image URL before publishing.');
+  }
   const now = new Date().toISOString();
   const name = text(product.name, 'Product name', 180, true);
   const description = text(product.description, 'Product description', 1200);
@@ -159,7 +163,7 @@ function normalizeProduct(input, forcedStatus) {
     price: Math.round(price),
     brand: text(product.brand || 'Signs and Arts', 'Brand', 120),
     badge: text(product.badge || (status === 'published' ? 'New' : 'Draft'), 'Badge', 80),
-    images: imageList(product.images),
+    images,
     features: stringList(product.features, 18, 220),
     tags: stringList(product.tags, 12, 80),
     specs: specList(product.specs),

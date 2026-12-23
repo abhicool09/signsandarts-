@@ -27,3 +27,6 @@ create index if not exists admin_products_published_at_idx
   on public.admin_products (published_at desc);
 
 alter table public.admin_products enable row level security;
+
+revoke all on public.admin_products from anon, authenticated;
+grant select, insert, update, delete on public.admin_products to service_role;
