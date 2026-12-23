@@ -8,9 +8,9 @@ const csvOutputPath = path.join(root, 'google-merchant-feed.csv');
 const pixelProducts = require(path.join(root, 'pixel-led', 'products.json'));
 
 const categories = {
-  signage: 'Business & Industrial > Signage > Electric Signs > Lighted Signs',
+  signage: 'Business & Industrial > Signage > Electric Signs > LED Signs',
   accessories: 'Electronics > Electronics Accessories > Power',
-  pixel: 'Business & Industrial > Signage > Electric Signs > Lighted Signs',
+  pixel: 'Home & Garden > Lighting > Light Ropes & Strings',
 };
 
 function item({
@@ -835,7 +835,7 @@ for (const dir of fs.readdirSync(root, { withFileTypes: true })) {
           description: v.description || [v.name, v.size, pair ? 'One PUSH and one PULL acrylic sign per pair.' : ''].filter(Boolean).join('. '),
           productType: door ? 'Acrylic Door Signs' : 'Signage', itemGroupId: 'sa-' + (pair ? v.id.replace(/-(black|white)-(silver|gold)$/, '') : slug),
           googleProductCategory: 'Business & Industrial > Signage' }),
-        color: v.color || v.label?.split('·').pop().trim()
+        color: v.color || v.label?.split('Â·').pop().trim()
       });
       covered.add(slug);
     }
