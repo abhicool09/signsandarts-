@@ -34,6 +34,11 @@
     h2{font-size:1.25rem;line-height:1.25;margin:10px 0}
     p{color:#555;margin:0 0 12px}
     .btn{display:inline-block;background:#111;color:#fff;padding:10px 14px;border-radius:4px;font-weight:700;font-size:.9rem}
+    .questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-bottom:36px}
+    .questions a{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #d6e0da;color:#164d39;padding:16px 0;line-height:1.42;font-weight:700}
+    .questions a:hover{text-decoration:underline}
+    .questions span{color:#80630c;font-size:.86rem;letter-spacing:.04em}
+    @media(max-width:700px){.questions{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -43,6 +48,24 @@
     <p>Choose a sign for your shop, clinic, restaurant or office. Compare wording, prices and sizes before you order.</p>
   </header>
   <main>
+    <!-- Buyer questions -->
+    <section id="buyer-questions">
+      <h2>Ten questions shop and clinic owners ask</h2>
+      <div class="questions">
+        <a href="/blog/new-medical-shop-setup-costs.html"><span>01</span>Opening a New Medical Shop? Essential Accessories, Sign Boards and Setup Costs</a>
+        <a href="/blog/how-to-make-your-shop-visible-from-the-main-road.html"><span>02</span>How to Make Your Shop Visible From the Main Road</a>
+        <a href="/blog/how-to-attract-walk-in-customers-medical-store.html"><span>03</span>How to Attract More Walk-in Customers to Your Medical Store</a>
+        <a href="/blog/what-is-green-light-outside-medical-shops.html"><span>04</span>What Is the Green Light Outside Medical Shops Called?</a>
+        <a href="/blog/outdoor-led-sign-boards-under-3000.html"><span>05</span>Best Outdoor LED Sign Boards Under ₹3,000 in India</a>
+        <a href="/blog/led-shop-sign-electricity-cost-calculator.html"><span>06</span>How Much Electricity Does an LED Shop Sign Board Consume?</a>
+        <a href="/blog/best-sign-board-for-first-floor-clinic.html"><span>07</span>Which Sign Board Is Best for a First-Floor Clinic?</a>
+        <a href="/blog/how-to-show-shop-is-open-glass-door-closed.html"><span>08</span>How to Make Your Shop Look Open Even When the Glass Door Is Closed</a>
+        <a href="/blog/ready-made-vs-custom-led-sign-board-cost.html"><span>09</span>Ready-Made vs Custom LED Sign Boards — How Much Can You Save?</a>
+        <a href="/blog/new-dental-clinic-setup-checklist-india.html"><span>10</span>New Dental Clinic Setup Checklist for Doctors in India</a>
+      </div>
+    </section>
+    <h2>Product and installation guides</h2>
+    <!-- All other guides -->
     <div class="grid">
       <article class="card">
         <div class="tag">Repair shops</div>

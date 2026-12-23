@@ -1,0 +1,84 @@
+/* Shared by the question-led buying guides. */
+:root {
+  --ink: #18241e;
+  --green: #13593e;
+  --quiet: #55665c;
+  --line: #d8e2db;
+  --paper: #f2f7f3;
+  --serif: 'Playfair Display', Georgia, serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 1.08rem/1.72 'DM Sans', sans-serif }
+a { color: var(--green); text-underline-offset: .18em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid #a97506; outline-offset: 4px }
+.wrap { max-width: 1120px; padding: 0 28px; margin: auto }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; gap: 16px; border-bottom: 1px solid var(--line) }
+.top a { font-size: .93rem; font-weight: 700; text-decoration: none }
+.top .logo { color: #151915; font: 700 1.5rem/1 var(--serif); letter-spacing: -.04em }
+.logo span { color: #b08b22 }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(36px,6vw,88px); margin: 46px 0 52px; align-items: start }
+.eyebrow { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; font-size: .75rem; letter-spacing: .12em; font-weight: 700; color: var(--green) }
+.eyebrow:before { content: ""; width: 32px; height: 3px; background: #c9a84c }
+h1,h2,h3 { text-wrap: balance; line-height: 1.2; scroll-margin-top: 1rem }
+h1 { margin: 16px 0; font: 700 clamp(2.1rem,4.4vw,3.35rem)/1.12 var(--serif); letter-spacing: -.03em }
+h2 { margin: 2.1rem 0 .7rem; font-size: clamp(1.38rem,2.2vw,1.7rem); letter-spacing: -.03em }
+.byline, .note { color: var(--quiet); font-size: .88rem; line-height: 1.55 }
+.lead { margin-top: 26px; font-size: 1.19rem; line-height: 1.63 }
+p { margin: 0 0 1em }
+ul, ol { padding-left: 1.35em }
+li { padding-left: .25em; margin-bottom: .8em }
+li::marker { color: var(--green); font-weight: 700 }
+blockquote { margin: 1.5em 0; background: #faf7ee; border-left: 3px solid #c9a84c; padding: 18px 22px; line-height: 1.55 }
+blockquote p:last-child { margin: 0 }
+table { width: 100%; border-collapse: collapse; margin: 1.3em 0; font-size: .98rem; line-height: 1.48 }
+th,td { padding: .78em .72em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line) }
+th { background: var(--green); color: #fff }
+tr:nth-child(even) { background: var(--paper) }
+aside { border: 1px solid var(--line); padding: 20px; border-radius: 12px }
+aside h2, .more h2 { margin: 0; font-size: 1.15rem }
+.model { border-top: 1px solid var(--line); padding: 15px 0; display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; color: var(--ink); text-decoration: none; font-size: .98rem; line-height: 1.35 }
+.model:first-of-type { margin-top: 16px }
+.model img { width: 100%; height: 96px; object-fit: contain }
+.model small { color: var(--quiet); display: block; font-size: .82rem; margin: 4px 0 }
+.model b { color: var(--green); font-size: .9rem }
+.model:hover b, .more a:hover, .top a:hover { text-decoration: underline }
+aside .note { border-top: 1px solid var(--line); padding-top: 12px; margin: 0; font-size: .8rem }
+.more { border-top: 1px solid var(--line); padding: 26px 0 46px }
+.more div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 }
+.more div a { color: var(--ink); background: var(--paper); border-radius: 8px; padding: 18px; font-weight: 700; line-height: 1.4; text-decoration: none }
+.more div a::after { content: " →"; color: var(--green) }
+.calc { background: var(--paper); border: 1px solid var(--line); padding: 20px; border-radius: 12px; margin: 1.1em 0 1.45em }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 14px }
+.calc label { font-size: .95rem; font-weight: 700; display: grid; grid-template-rows: 1fr auto; align-items: end; line-height: 1.35; gap: 6px }
+.calc input { width: 100%; font: inherit; font-size: 1.05rem; background: #fff; border-radius: 6px; border: 1px solid #7b9285; padding: 9px 10px; color: var(--ink) }
+.calc output { display: block; font-weight: 700; color: var(--green); line-height: 1.4; font-size: 1.2rem; margin-top: 18px; padding-top: 14px; border-top: 1px solid #cad9ce; overflow-wrap: anywhere }
+.calc button { font: inherit; font-size: .88rem; background: transparent; border: 0; cursor: pointer; text-decoration: underline; padding: 7px 0 0; color: var(--green) }
+[hidden] { display: none !important }
+@media (min-width: 901px) and (min-height: 680px) {
+  aside { position: sticky; top: 24px }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0,1fr); margin: 28px 0; gap: 28px }
+  .wrap { max-width: 755px; padding-inline: 20px }
+  .model { padding: 9px 0 }
+  .model img { height: 78px }
+}
+@media (max-width: 540px) {
+  body { font-size: 1.02rem }
+  .top .logo { font-size: 1.22rem }
+  .top a { font-size: .84rem }
+  .lead { font-size: 1.09rem }
+  .more div { grid-template-columns: 1fr }
+  table { font-size: .88rem }
+  th,td { padding: 9px 6px; overflow-wrap: anywhere }
+  .calc { padding: 14px }
+  .fields { gap: 12px }
+}
+@media print {
+  .more, .top, .calc button { display: none }
+  .layout { display: block }
+  aside { position: static; break-inside: avoid; margin-top: 2em }
+  h2 { break-after: avoid }
+  table, .calc { break-inside: avoid }
+}
