@@ -399,6 +399,20 @@ const staticItems = [
     size: '18x12 inch',
   }),
   item({
+    id: 'sa-tiffins-ready-led-sign-board',
+    title: 'Tiffins Ready LED Sign Board 18x12 Single Sided Indoor',
+    description: 'Buy Tiffins Ready LED Sign Board 18x12 inch with red TIFFINS text, green READY lettering and white LED border. Single sided indoor board for tiffin centres and restaurants.',
+    slug: 'tiffins-ready-led-sign-board',
+    image: 'tiffins-ready-led-sign-board/main.webp',
+    additionalImages: [
+      'tiffins-ready-led-sign-board/led-on-off.webp',
+      'tiffins-ready-led-sign-board/features.webp',
+      'tiffins-ready-led-sign-board/lifestyle.webp',
+    ],
+    price: 2189,
+    size: '18x12 inch',
+  }),
+  item({
     id: 'sa-open-close-led-open-single',
     title: 'Open LED Sign Board 18x12 Single Sided Indoor',
     description: 'Buy Open LED Sign Board 18x12 inch for shops and retail stores. Bright green OPEN text with white border LEDs, plug and play, single sided indoor board.',

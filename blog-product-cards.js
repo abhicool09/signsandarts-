@@ -176,6 +176,14 @@
       url: "/open-24-hours-led-sign-board/",
       copy: "Green, red and white 18x12 inch LED sign for shops, cafes and retail stores."
     },
+    "tiffins-ready-led-sign-board": {
+      name: "Tiffins Ready LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/tiffins-ready-led-sign-board/main.webp",
+      url: "/tiffins-ready-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for tiffin centres, cafes and restaurants."
+    },
     "open-close-led-sign-board": {
       name: "Open Close LED Sign Board Combo",
       badge: "Retail",

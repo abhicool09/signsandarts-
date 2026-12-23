@@ -143,6 +143,7 @@ async function testCatalogPricing() {
     ['spa-open-led-single-indoor', 2189],
     ['hair-salon-led-single-indoor', 2189],
     ['open-24-hours-led-single-indoor', 2189],
+    ['tiffins-ready-led-single-indoor', 2189],
     ['open-close-led-open-single', 2189],
     ['open-close-led-close-single', 2189],
     ['open-close-led-combo', 3981],
