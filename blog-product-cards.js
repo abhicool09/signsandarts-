@@ -192,6 +192,54 @@
       url: "/meals-ready-led-sign-board/",
       copy: "Red, green and white 18x12 inch LED sign for canteens, cafes and restaurants."
     },
+    "puncture-shop-led-sign-board": {
+      name: "Puncture Shop LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/puncture-shop-led-sign-board/main.webp",
+      url: "/puncture-shop-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for tyre shops, garages and scooter workshops."
+    },
+    "ladies-tailor-led-sign-board": {
+      name: "Ladies Tailor LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/ladies-tailor-led-sign-board/main.webp",
+      url: "/ladies-tailor-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for tailoring shops, boutiques and alteration counters."
+    },
+    "mobile-repair-led-sign-board": {
+      name: "Mobile Repair LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/mobile-repair-led-sign-board/main.webp",
+      url: "/mobile-repair-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for phone repair shops, service centres and mobile stores."
+    },
+    "courier-service-led-sign-board": {
+      name: "Courier Service LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/courier-service-led-sign-board/main.webp",
+      url: "/courier-service-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for courier offices, parcel counters and shipping centres."
+    },
+    "tea-and-coffee-led-sign-board": {
+      name: "Tea & Coffee LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/tea-and-coffee-led-sign-board/main.webp",
+      url: "/tea-and-coffee-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for tea stalls, coffee shops and cafes."
+    },
+    "rooms-available-led-sign-board": {
+      name: "Rooms Available LED Sign Board",
+      badge: "Retail",
+      price: "&#8377;2,189",
+      image: "/rooms-available-led-sign-board/main.webp",
+      url: "/rooms-available-led-sign-board/",
+      copy: "Red, green and white 18x12 inch LED sign for hotels, lodges and guest houses."
+    },
     "open-close-led-sign-board": {
       name: "Open Close LED Sign Board Combo",
       badge: "Retail",
