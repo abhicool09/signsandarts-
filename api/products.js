@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
     const fs = require('fs');
     const path = require('path');
     const built = path.join(process.cwd(), 'api/_lib/catalog.xml');
-    const xml = fs.readFileSync(fs.existsSync(built) ? built : path.join(process.cwd(), 'google-merchant-feed.xml'), 'utf8');
+    const xml = fs.readFileSync(built, 'utf8');
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     try {
       const products = await listProducts(false);

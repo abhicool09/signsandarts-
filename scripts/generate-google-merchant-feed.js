@@ -3,7 +3,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const site = 'https://signsandarts.in';
-const outputPath = path.join(root, 'google-merchant-feed.xml');
+const outputPath = path.join(root, process.env.VERCEL === '1' ? 'api/_lib/catalog.xml' : 'google-merchant-feed.xml');
 const csvOutputPath = path.join(root, 'google-merchant-feed.csv');
 const pixelProducts = require(path.join(root, 'pixel-led', 'products.json'));
 
@@ -855,8 +855,3 @@ function renderCsv(productsToRender) {
 
 fs.writeFileSync(csvOutputPath, renderCsv(products), 'utf8');
 console.log(`Generated ${products.length} products in ${path.relative(root, outputPath)} and ${path.relative(root, csvOutputPath)}`);
-
-// Leave the public XML path free for the rewrite that adds published admin products.
-if (process.env.VERCEL === '1') {
-  fs.renameSync(outputPath, path.join(root, 'api/_lib/catalog.xml'));
-}
