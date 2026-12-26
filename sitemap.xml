@@ -780,7 +780,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
-  <url><loc>https://signsandarts.in/push-pull-door-signs/</loc></url>
+  <url><loc>https://signsandarts.in/push-pull-door-signs/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://signsandarts.in/office-door-sign/</loc></url>
   <url>
     <loc>https://signsandarts.in/blog/mobile-repair-shop-sign-board.html</loc>
@@ -854,4 +854,6 @@
     <loc>https://signsandarts.in/blog/new-dental-clinic-setup-checklist-india.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
+  <url><loc>https://signsandarts.in/blog/push-pull-door-sign-size-guide.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://signsandarts.in/blog/push-pull-stickers-vs-acrylic-door-signs.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
